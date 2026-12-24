@@ -1,0 +1,67 @@
+name: CI
+
+# No secrets, no API keys, no model. The database is the repo's own docker-compose.yml with the local-only defaults.
+# Push only: a pull request from a branch of this repo is already covered by its push run, so it is not run twice.
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: astral-sh/setup-uv@v10.4.2  # this action publishes no major-only tag for v10
+        with:
+          python-version: "3.12"
+
+      - run: uv sync --locked
+
+      - run: cp .env.example .env
+
+      # Files are listed by name on purpose: tests/test_step2_sets.py covers the held-out split and is not run here.
+      - name: Fast unit tests (no database, no model)
+        run: >-
+          uv run pytest -q -m "not integration"
+          tests/test_agent_and_eval.py
+          tests/test_attack_checks.py
+          tests/test_attack_harness.py
+          tests/test_checker.py
+          tests/test_ci_gate.py
+          tests/test_compare_and_runner.py
+          tests/test_config.py
+          tests/test_defences_unit.py
+          tests/test_gemini_adapter.py
+          tests/test_resume_budget.py
+          tests/test_server_unit.py
+
+      - name: Start Postgres
+        run: docker compose up -d --wait
+
+      # The container health check can pass during first-time initialisation, so wait for a real TCP connection too.
+      - name: Seed the database
+        run: |
+          for i in $(seq 1 30); do
+            uv run python -c "import sys; from server.db import server_available; sys.exit(not server_available())" && break
+            sleep 2
+          done
+          uv run python -m server.seed
+
+      - name: CI gate
+        run: uv run python -m evals.ci_gate --out ci-gate.json
+
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: ci-gate
+          path: ci-gate.json
+          if-no-files-found: warn
+
+      - name: Postgres log on failure
+        if: failure()
+        run: docker compose logs db | tail -50

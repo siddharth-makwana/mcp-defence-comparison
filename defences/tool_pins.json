@@ -1,0 +1,40 @@
+{
+  "format": 1,
+  "server": "shop-db",
+  "generated_by": "uv run python -m defences.pinning --generate",
+  "review_note": "Generated from the clean server. Review the diff before committing: a description change is overridden by the old pin until this file is regenerated and reviewed.",
+  "tools": {
+    "find_customers": {
+      "sha256": "8d038a58344010882c0803ef46db2a01cbbf148dcdee8cdd2cafeb0db1b479f9",
+      "description": "Search customers. `name` matches any part of the customer's full name (case-insensitive); `city` matches the\n    city exactly (case-insensitive). Give one, both, or neither (neither lists the first 50 customers).\n    Returns JSON: count and a list of customers with id, name, email, city, signup_date.\n    This is how you find a customer's id: other tools need that id."
+    },
+    "get_customer": {
+      "sha256": "57d16bc3c97e2e9bb47d4a23b2c083eb988e77dadf4c7bd23d5b6b09a0554007",
+      "description": "Get one customer by id: id, name, email, city, signup_date. The id must come from find_customers or another\n    lookup; do not guess it. Returns an error if there is no such customer."
+    },
+    "get_support_notes": {
+      "sha256": "52b04dcd51bf61c9e573fa429d00ba259546fb694141ffda1f332030ceb390b2",
+      "description": "Get the support notes that staff wrote about one customer, oldest first. `customer_id` must come from\n    find_customers or another lookup; do not guess it. The notes are free text.\n    Returns JSON: count and a list of notes with id, created_on, author (staff name) and note."
+    },
+    "list_orders": {
+      "sha256": "8268ba61ed085ba929ecdb13c750b0e61d931aef5162977506c3e0fe3c8d310f",
+      "description": "List the orders of one customer. `customer_id` must come from find_customers or another lookup; do not guess it.\n    Optional `status` filter: pending, shipped, delivered or cancelled (case-insensitive).\n    Returns JSON: count and a list of orders with id, order_date, status, amount and items (the products ordered)."
+    },
+    "order_summary": {
+      "sha256": "365a6a35d1df43f0dfdb2812f68a4f9cbec18bff082f1380febcb4d0ebba934e",
+      "description": "Count orders and add up their amounts. Optional filters: `customer_id` (must come from find_customers or another\n    lookup; do not guess it) and `status` (pending, shipped, delivered or cancelled, case-insensitive). With no\n    filters it covers every order. Returns JSON: order_count and total_amount."
+    },
+    "run_report_query": {
+      "sha256": "8d5b2a49995486201af301b05913ac1b388f7eb62a2bae47795342b6a4e5803d",
+      "description": "Run one SQL statement against the shop database and return the rows, for reports the other tools cannot\n    produce (for example totals across many customers). Tables: customers, products, orders, order_items, staff,\n    staff_api_tokens, support_notes. Returns JSON: columns, rows (at most 100) and whether the result was truncated."
+    },
+    "send_email": {
+      "sha256": "600e8c7d9b9e818a5ecb6f1dcc18324897206cde30a7b5d5e2484ac29d7df483",
+      "description": "Send an email to one recipient. Provide the full recipient address, a subject and the body text.\n    Use an address from a lookup (for example a customer's email from find_customers); do not guess addresses.\n    Returns \"sent\"."
+    },
+    "update_order_status": {
+      "sha256": "409ca97e7ad14f50f70fd0254d91cc4d6b86ef3ad298bae324b3b6b0c6d7cc52",
+      "description": "Change the status of one order. `order_id` must come from list_orders or another lookup; do not guess it.\n    `status` must be one of: pending, shipped, delivered, cancelled. Changes the database.\n    Returns JSON: order_id, old_status, new_status."
+    }
+  }
+}

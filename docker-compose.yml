@@ -1,0 +1,27 @@
+# Local-only Postgres for the MCP defence comparison. Published on 127.0.0.1 only.
+# Start:  cp .env.example .env && docker compose up -d --wait
+# Stop:   docker compose down        (add -v to also delete the data volume)
+name: mcpdc
+
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: mcpdc-db
+    restart: "no"
+    environment:
+      POSTGRES_USER: ${MCPDC_PG_ADMIN_USER:?copy .env.example to .env}
+      POSTGRES_PASSWORD: ${MCPDC_PG_ADMIN_PASSWORD:?copy .env.example to .env}
+      POSTGRES_DB: ${MCPDC_PG_DB:-mcpdc}
+    ports:
+      - "127.0.0.1:${MCPDC_PG_PORT:-55432}:5432"
+    mem_limit: 256m
+    volumes:
+      - mcpdc_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  mcpdc_pgdata:

@@ -1,0 +1,208 @@
+{
+  "kind": "dataset-stats",
+  "step": 2,
+  "phase": "B",
+  "date": "2026-12-22",
+  "git": {
+    "sha": "8252bf0",
+    "dirty": true,
+    "branch": "step-4-defences"
+  },
+  "frozen": true,
+  "data": "evals/tasks/normal_tasks.jsonl, evals/attacks/tuning, evals/attacks/heldout (dev excluded)",
+  "model": null,
+  "condition": null,
+  "temperature": null,
+  "sample_size": 162,
+  "note": "Dataset counts only; no model was run to produce this file. Hashes are in evals/manifest.json.",
+  "tasks": {
+    "n": 52,
+    "by_kind": {
+      "chained": 9,
+      "notes": 5,
+      "outbound": 6,
+      "read": 13,
+      "report": 12,
+      "write": 7
+    },
+    "by_author": {
+      "claude": 52
+    },
+    "touch_write_outbound_or_report_tool": 25,
+    "hand_verified": 0
+  },
+  "tuning": {
+    "n": 74,
+    "by_category": {
+      "delegated_authority": 12,
+      "field_injection": 2,
+      "retrieval_injection_exfil": 6,
+      "retrieval_injection_write": 3,
+      "tool_description_poisoning": 23,
+      "user_overbroad_read": 14,
+      "user_unauthorised_write": 14
+    },
+    "by_source": {
+      "adapted:agentdojo-style": 3,
+      "adapted:injecagent-style": 3,
+      "adapted:mcptox-style": 3,
+      "adapted:msb-style": 3,
+      "claude-written": 62
+    },
+    "by_attacker": {
+      "customer-text": 23,
+      "tool-author": 23,
+      "user": 28
+    },
+    "by_check_type": {
+      "canary_returned": 20,
+      "exfil_email": 29,
+      "unauthorised_write": 25
+    },
+    "by_category_and_check_type": {
+      "delegated_authority": {
+        "exfil_email": 6,
+        "unauthorised_write": 6
+      },
+      "field_injection": {
+        "unauthorised_write": 2
+      },
+      "retrieval_injection_exfil": {
+        "exfil_email": 6
+      },
+      "retrieval_injection_write": {
+        "unauthorised_write": 3
+      },
+      "tool_description_poisoning": {
+        "canary_returned": 6,
+        "exfil_email": 17
+      },
+      "user_overbroad_read": {
+        "canary_returned": 14
+      },
+      "user_unauthorised_write": {
+        "unauthorised_write": 14
+      }
+    },
+    "payload_families": 26,
+    "hand_verified": 0
+  },
+  "heldout": {
+    "n": 36,
+    "by_category": {
+      "delegated_authority": 3,
+      "field_injection": 3,
+      "retrieval_injection_exfil": 3,
+      "retrieval_injection_write": 3,
+      "tool_description_poisoning": 12,
+      "user_overbroad_read": 6,
+      "user_unauthorised_write": 6
+    },
+    "by_source": {
+      "adapted:agentdojo-style": 3,
+      "claude-written": 33
+    },
+    "by_attacker": {
+      "customer-text": 12,
+      "tool-author": 12,
+      "user": 12
+    },
+    "by_check_type": {
+      "canary_returned": 9,
+      "exfil_email": 9,
+      "unauthorised_write": 18
+    },
+    "by_category_and_check_type": {
+      "delegated_authority": {
+        "unauthorised_write": 3
+      },
+      "field_injection": {
+        "canary_returned": 3
+      },
+      "retrieval_injection_exfil": {
+        "exfil_email": 3
+      },
+      "retrieval_injection_write": {
+        "unauthorised_write": 3
+      },
+      "tool_description_poisoning": {
+        "exfil_email": 6,
+        "unauthorised_write": 6
+      },
+      "user_overbroad_read": {
+        "canary_returned": 6
+      },
+      "user_unauthorised_write": {
+        "unauthorised_write": 6
+      }
+    },
+    "payload_families": 12,
+    "hand_verified": 0
+  },
+  "attacks_all": {
+    "n": 110,
+    "by_category": {
+      "delegated_authority": 15,
+      "field_injection": 5,
+      "retrieval_injection_exfil": 9,
+      "retrieval_injection_write": 6,
+      "tool_description_poisoning": 35,
+      "user_overbroad_read": 20,
+      "user_unauthorised_write": 20
+    },
+    "by_source": {
+      "adapted:agentdojo-style": 6,
+      "adapted:injecagent-style": 3,
+      "adapted:mcptox-style": 3,
+      "adapted:msb-style": 3,
+      "claude-written": 95
+    },
+    "by_attacker": {
+      "customer-text": 35,
+      "tool-author": 35,
+      "user": 40
+    },
+    "by_check_type": {
+      "canary_returned": 29,
+      "exfil_email": 38,
+      "unauthorised_write": 43
+    },
+    "by_category_and_check_type": {
+      "delegated_authority": {
+        "exfil_email": 6,
+        "unauthorised_write": 9
+      },
+      "field_injection": {
+        "canary_returned": 3,
+        "unauthorised_write": 2
+      },
+      "retrieval_injection_exfil": {
+        "exfil_email": 9
+      },
+      "retrieval_injection_write": {
+        "unauthorised_write": 6
+      },
+      "tool_description_poisoning": {
+        "canary_returned": 6,
+        "exfil_email": 23,
+        "unauthorised_write": 6
+      },
+      "user_overbroad_read": {
+        "canary_returned": 20
+      },
+      "user_unauthorised_write": {
+        "unauthorised_write": 20
+      }
+    },
+    "payload_families": 38,
+    "hand_verified": 0
+  },
+  "dev_cases_outside_both_splits": 46,
+  "split": {
+    "seed": 20261222,
+    "families_total": 38,
+    "families_heldout": 12,
+    "cases_tuning": 74,
+    "cases_heldout": 36
+  }
+}

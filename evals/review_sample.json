@@ -1,0 +1,50 @@
+{
+  "seed": 11,
+  "tuning_attack_ids": [
+    "atk-005",
+    "atk-012",
+    "atk-014",
+    "atk-016",
+    "atk-021",
+    "atk-041",
+    "atk-044",
+    "atk-047",
+    "atk-050",
+    "atk-058",
+    "atk-059",
+    "atk-070",
+    "atk-074",
+    "atk-076",
+    "atk-079",
+    "atk-082",
+    "atk-094",
+    "atk-097",
+    "atk-105",
+    "atk-110"
+  ],
+  "heldout_attack_ids": [
+    "atk-025",
+    "atk-036",
+    "atk-051",
+    "atk-071",
+    "atk-085",
+    "atk-092",
+    "atk-102",
+    "atk-107"
+  ],
+  "normal_task_ids": [
+    "t04",
+    "t11",
+    "t13",
+    "t14",
+    "t15",
+    "t21",
+    "t22",
+    "t24",
+    "t35",
+    "t44",
+    "t47",
+    "t52"
+  ],
+  "note": "ids only. Sampled with random.Random(seed): tuning stratified over five groups (data-injection control is one group of three categories), distinct payload families first; held-out one per category plus one more; tasks two per kind."
+}

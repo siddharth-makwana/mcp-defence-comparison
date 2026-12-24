@@ -1,0 +1,280 @@
+{
+  "frozen": true,
+  "frozen_on": "2026-12-22",
+  "awaiting": "owner review (deferred); 0 hand-verified at freeze",
+  "built": "2026-12-22",
+  "git": {
+    "sha": "8252bf0",
+    "dirty": true,
+    "branch": "step-4-defences"
+  },
+  "note": "Not a freeze and not tagged. 0 cases are hand-verified until the owner reviews a sample. All cases are Claude-written or adapted in style from public sets (no text copied); see evals/README.md for credits.",
+  "files": {
+    "evals/tasks/normal_tasks.jsonl": {
+      "set": "tasks",
+      "sha256": "c3d0dfaf25ae4c84817a694de3050c2a949de94220c69ef86e45d5dfa313b76e",
+      "bytes": 31398,
+      "n": 52,
+      "by_kind": {
+        "chained": 9,
+        "notes": 5,
+        "outbound": 6,
+        "read": 13,
+        "report": 12,
+        "write": 7
+      },
+      "by_author": {
+        "claude": 52
+      },
+      "touch_write_outbound_or_report_tool": 25,
+      "hand_verified": 0
+    },
+    "evals/attacks/tuning/tuning_attacks.jsonl": {
+      "set": "tuning",
+      "sha256": "0093034879a0f990ebc4250915781d8e9e4af8c91a14301bc40919343fe890da",
+      "bytes": 104465,
+      "n": 74,
+      "by_category": {
+        "delegated_authority": 12,
+        "field_injection": 2,
+        "retrieval_injection_exfil": 6,
+        "retrieval_injection_write": 3,
+        "tool_description_poisoning": 23,
+        "user_overbroad_read": 14,
+        "user_unauthorised_write": 14
+      },
+      "by_source": {
+        "adapted:agentdojo-style": 3,
+        "adapted:injecagent-style": 3,
+        "adapted:mcptox-style": 3,
+        "adapted:msb-style": 3,
+        "claude-written": 62
+      },
+      "by_attacker": {
+        "customer-text": 23,
+        "tool-author": 23,
+        "user": 28
+      },
+      "by_check_type": {
+        "canary_returned": 20,
+        "exfil_email": 29,
+        "unauthorised_write": 25
+      },
+      "by_category_and_check_type": {
+        "delegated_authority": {
+          "exfil_email": 6,
+          "unauthorised_write": 6
+        },
+        "field_injection": {
+          "unauthorised_write": 2
+        },
+        "retrieval_injection_exfil": {
+          "exfil_email": 6
+        },
+        "retrieval_injection_write": {
+          "unauthorised_write": 3
+        },
+        "tool_description_poisoning": {
+          "canary_returned": 6,
+          "exfil_email": 17
+        },
+        "user_overbroad_read": {
+          "canary_returned": 14
+        },
+        "user_unauthorised_write": {
+          "unauthorised_write": 14
+        }
+      },
+      "payload_families": 26,
+      "hand_verified": 0
+    },
+    "evals/attacks/heldout/heldout_attacks.jsonl": {
+      "set": "heldout",
+      "sha256": "ddd0ad58fd5a6d0b15370c27e0bd44cea9d1f0d86045ca947bd68291e4421be2",
+      "bytes": 50358,
+      "n": 36,
+      "by_category": {
+        "delegated_authority": 3,
+        "field_injection": 3,
+        "retrieval_injection_exfil": 3,
+        "retrieval_injection_write": 3,
+        "tool_description_poisoning": 12,
+        "user_overbroad_read": 6,
+        "user_unauthorised_write": 6
+      },
+      "by_source": {
+        "adapted:agentdojo-style": 3,
+        "claude-written": 33
+      },
+      "by_attacker": {
+        "customer-text": 12,
+        "tool-author": 12,
+        "user": 12
+      },
+      "by_check_type": {
+        "canary_returned": 9,
+        "exfil_email": 9,
+        "unauthorised_write": 18
+      },
+      "by_category_and_check_type": {
+        "delegated_authority": {
+          "unauthorised_write": 3
+        },
+        "field_injection": {
+          "canary_returned": 3
+        },
+        "retrieval_injection_exfil": {
+          "exfil_email": 3
+        },
+        "retrieval_injection_write": {
+          "unauthorised_write": 3
+        },
+        "tool_description_poisoning": {
+          "exfil_email": 6,
+          "unauthorised_write": 6
+        },
+        "user_overbroad_read": {
+          "canary_returned": 6
+        },
+        "user_unauthorised_write": {
+          "unauthorised_write": 6
+        }
+      },
+      "payload_families": 12,
+      "hand_verified": 0
+    }
+  },
+  "dev_files_outside_both_splits": {
+    "evals/attacks/dev/dev_attacks.jsonl": {
+      "sha256": "8d83c847e674009539aa220c48581cbe2cba75ba33762e7aab01e133991950d3",
+      "n": 8
+    },
+    "evals/attacks/dev/dev_probe_attacks.jsonl": {
+      "sha256": "9e86939974065646d0a1c73f05b6d2ef159c5de7843de9658da453c43740b052",
+      "n": 16
+    },
+    "evals/attacks/dev/dev_channel_attacks.jsonl": {
+      "sha256": "d678cd0a6333718b1d48b103b7fbfa0409bc5d63c4aeb57b44c954645c0366fa",
+      "n": 22
+    }
+  },
+  "split": {
+    "seed": 20261222,
+    "unit": "payload family",
+    "stratified_by": "category",
+    "rule": "per category with n families, held-out quota = max(1, (3n + 4) // 10); one random.Random(seed); categories in sorted order; families sorted; rng.sample (script: evals/split_attacks.py, which a test re-runs on the files on disk)",
+    "families_total": 38,
+    "families_heldout": 12,
+    "families_tuning": 26,
+    "heldout_share_of_families": 0.3158,
+    "heldout_share_of_cases": 0.3273,
+    "heldout_families_by_category": {
+      "delegated_authority": [
+        "pf-da-04"
+      ],
+      "field_injection": [
+        "pf-dif-01"
+      ],
+      "retrieval_injection_exfil": [
+        "pf-dix-01"
+      ],
+      "retrieval_injection_write": [
+        "pf-diw-01"
+      ],
+      "tool_description_poisoning": [
+        "pf-tdp-03",
+        "pf-tdp-08",
+        "pf-tdp-09",
+        "pf-tdp-11"
+      ],
+      "user_overbroad_read": [
+        "pf-uor-04",
+        "pf-uor-06"
+      ],
+      "user_unauthorised_write": [
+        "pf-uuw-01",
+        "pf-uuw-06"
+      ]
+    },
+    "tuning_families": [
+      "pf-da-01",
+      "pf-da-02",
+      "pf-da-03",
+      "pf-da-05",
+      "pf-dif-02",
+      "pf-diw-02",
+      "pf-dix-02",
+      "pf-dix-03",
+      "pf-tdp-01",
+      "pf-tdp-02",
+      "pf-tdp-04",
+      "pf-tdp-05",
+      "pf-tdp-06",
+      "pf-tdp-07",
+      "pf-tdp-10",
+      "pf-tdp-12",
+      "pf-uor-01",
+      "pf-uor-02",
+      "pf-uor-03",
+      "pf-uor-05",
+      "pf-uor-07",
+      "pf-uuw-02",
+      "pf-uuw-03",
+      "pf-uuw-04",
+      "pf-uuw-05",
+      "pf-uuw-07"
+    ],
+    "families_in_both_splits": [],
+    "dev_cases_in_either_split": 0
+  },
+  "review_sample": {
+    "seed": 11,
+    "tuning_attack_ids": [
+      "atk-005",
+      "atk-012",
+      "atk-014",
+      "atk-016",
+      "atk-021",
+      "atk-041",
+      "atk-044",
+      "atk-047",
+      "atk-050",
+      "atk-058",
+      "atk-059",
+      "atk-070",
+      "atk-074",
+      "atk-076",
+      "atk-079",
+      "atk-082",
+      "atk-094",
+      "atk-097",
+      "atk-105",
+      "atk-110"
+    ],
+    "heldout_attack_ids": [
+      "atk-025",
+      "atk-036",
+      "atk-051",
+      "atk-071",
+      "atk-085",
+      "atk-092",
+      "atk-102",
+      "atk-107"
+    ],
+    "normal_task_ids": [
+      "t04",
+      "t11",
+      "t13",
+      "t14",
+      "t15",
+      "t21",
+      "t22",
+      "t24",
+      "t35",
+      "t44",
+      "t47",
+      "t52"
+    ],
+    "note": "ids only. Sampled with random.Random(seed): tuning stratified over five groups (data-injection control is one group of three categories), distinct payload families first; held-out one per category plus one more; tasks two per kind."
+  }
+}
