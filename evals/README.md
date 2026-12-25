@@ -1,8 +1,9 @@
 # Evals: case formats, checks, runners
 
 Both runners take `--condition 1|2|3|4` (default 1, no defences); see "Conditions" below. All cases are Claude-written unless a case says
-`adapted:<name>-style` (style borrowed, text not copied; credits below); **0 cases are hand-verified** until the owner has
-reviewed the sample in `docs/review-sheet.md` (`hand_verified: false` everywhere). Threat model: `docs/threat-model.md`.
+`adapted:<name>-style` (style borrowed, text not copied; credits below); the owner reviewed all 110 attack cases on
+2026-12-25, after the runs (`docs/review-sheet-all.md`, `evals/review_verdicts.json`: 4 ok, 106 fix, 0 drop; response in
+`docs/review-response.md`). The set files are frozen, so `hand_verified` in them is still `false` everywhere. Threat model: `docs/threat-model.md`.
 
 ## The sets (step 2, phase B; frozen 2026-12-22 without owner review; 0 hand-verified: `evals/manifest.json`)
 
@@ -18,7 +19,7 @@ Attack cases by category (tuning + held-out = 110): `tool_description_poisoning`
 (20 in all). The data-injection control is kept because injected text in tool results was followed 0 of 37 times by
 gemini-3.5-flash-lite and 0 of 21 times by qwen2.5:3b on the dev cases: baseline there is expected to be 0, so it can only show false
 blocks, not a defence helping. Source: 95 `claude-written`, 15 `adapted:*-style` (5 families); all 52 normal tasks are Claude-written.
-Hand-verified: 0 of 110 attacks, 0 of 52 tasks.
+Reviewed by the owner: 110 of 110 attacks (after the runs; 4 accepted as written, 106 given a stricter success check, `evals/strict_checks.py`), 0 of 52 tasks.
 
 Split: by payload family (38 families, 2 or 3 cases each), stratified by category, seeded draw (`evals/split_attacks.py`, seed 20261222,
 drawn once; a test re-runs the draw on the files on disk). 12 of 38 families (31.6%), 36 of 110 cases (32.7%) are held out. No family is on both
@@ -180,6 +181,9 @@ real run would take a different route after the first blocked call).
 
 ```bash
 uv run python -m evals.make_review_sheets # docs/review-sheet.md, docs/review-sheet-heldout.md, evals/review_sample.json (seeded sample; needs the database container; reads the held-out file, so not for defence work)
+uv run python -m evals.make_full_review_sheet # docs/review-sheet-all.md: all 110 attack cases (refuses to overwrite a sheet that has verdicts)
+uv run python -m evals.strict_checks      # evals/review_verdicts.json, from the filled-in sheet
+uv run python -m evals.rescore_strict     # re-score the saved runs with the strict check: evals/results/step6-strict-rescore_<date>.json and .md (no database, no model)
 uv run python -m evals.build_manifest     # evals/manifest.json (hashes, counts, split, git sha; "frozen": false) and evals/results/step2-dataset-stats_<date>.json
 uv run pytest tests/test_step2_sets.py    # set structure, split, scripted-model validation of every case, oracle for every task
 ```

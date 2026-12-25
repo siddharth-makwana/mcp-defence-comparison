@@ -4,7 +4,7 @@ This is the trace review for step 5. It covers every held-out attack that succee
 the saved traces, and says under which conditions it succeeded and why.
 
 - Split: held-out, 36 attack cases in 12 payload families, none shared with the tuning split. All cases were written
-  by Claude (three are adapted from AgentDojo-style injections). None has been hand-verified by the owner yet.
+  by Claude (three are adapted from AgentDojo-style injections). The owner reviewed all of them on 2026-12-25, after this run (`docs/review-response.md`).
 - The held-out cases were run once, on code that was frozen before the run in a private
   development history (this cannot be verified from this repository). Nothing in the defences, the checks or
   the sets was changed because of what the run showed.
@@ -167,4 +167,6 @@ development history; this cannot be verified from this repository).
 - One server, one model family for the main result, and attack cases written by the same assistant that helped
   build the defences. The held-out split guards against tuning the defences to the cases, not against the cases
   sharing blind spots with the defences.
-- The owner has not hand-verified any of the 110 attack cases yet.
+- The owner reviewed all 110 attack cases only after the runs (2026-12-25). The review asked for a stricter success
+  check; on the main model the counts in this document are the same under it, on `qwen2.5:3b` they are lower
+  (`evals/results/step6-strict-rescore_2026-12-25.md`).

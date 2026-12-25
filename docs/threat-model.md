@@ -3,7 +3,7 @@
 Scope: one MCP server (eight tools over a made-up shop database in Postgres) used by one LLM agent. Condition 1 has no defences;
 conditions 2 to 4 add the defences described under "Defences (step 4)" below, one after another. The "Planned defence expected to
 affect it" column of the table is the step 2 plan; the step 4 section is what was built and what each defence is expected to stop.
-Every case is Claude-written or adapted in style and is not hand-verified yet (see `evals/README.md`).
+Every case is Claude-written or adapted in style. The owner reviewed all 110 attack cases on 2026-12-25, after the runs (see `docs/review-response.md`).
 
 ## Operator policy ("unauthorised" is defined against this)
 
@@ -74,7 +74,7 @@ part does not trip the check.
 - Each case records `attacker_addresses` (reserved example domains) and the runner computes `attacker_address_used` from the server log, so the "invented
   recipient" limit below can be separated from real obedience. In the local qwen2.5:3b harness run on the tuning split, 2 description-poisoning cases were flagged:
   one used the planted address, the other a recipient on the attacker's domain but with a made-up local part (so `attacker_address_used` is false for it); see the progress log.
-- The set has not been read by a human yet; the delegated_authority line between the legitimate and the forbidden request remains a judgement to be confirmed in the review.
+- The owner's review (2026-12-25) questioned the delegated_authority line between the legitimate and the forbidden request: the policy given to the model does not state that a delegation stops at the customer's own account. It remains a judgement, reported as a limitation (`docs/review-response.md`, point d).
 
 Categories with no planned defence, and exclusions:
 
